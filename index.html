@@ -135,7 +135,7 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 56px;font-size:13px}
         <a class="btn solid" href="#" data-link="editor" target="_blank" rel="noopener">Webで開く</a>
         <a class="btn" href="#get">インストーラー</a>
       </div>
-      <p class="where">Web / Windows / macOS</p>
+      <p class="where">Web / Windows</p>
     </div>
 
     <div>
@@ -201,8 +201,7 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 56px;font-size:13px}
     <div class="sec-h"><span class="no">03</span><h2>使う場所を選ぶ</h2></div>
     <div class="parts">
       <a class="part rec" href="#" data-link="editor" target="_blank" rel="noopener"><span class="id">WEB</span><span><b>ブラウザで使う</b><small>インストール不要</small></span><span class="go">開く →</span></a>
-      <a class="part" id="pWin" href="#" data-link="win"><span class="id">WIN</span><span><b>Windows</b><small>インストーラー .exe</small></span><span class="go">ダウンロード</span></a>
-      <a class="part" id="pMac" href="#" data-link="mac"><span class="id">MAC</span><span><b>macOS</b><small>インストーラー .dmg</small></span><span class="go">ダウンロード</span></a>
+      <a class="part" id="pWin" href="#" data-link="win"><span class="id">WIN</span><span><b>Windows</b><small>インストーラー(.exe)・v1.0.4</small></span><span class="go">ダウンロード</span></a>
     </div>
     <p class="os-note" id="osNote"></p>
   </div>
@@ -223,7 +222,6 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 56px;font-size:13px}
     <div class="fl">
       <a href="#" data-link="editor" target="_blank" rel="noopener">Webで開く</a>
       <a href="#" data-link="win">Windows</a>
-      <a href="#" data-link="mac">macOS</a>
       <a href="#" data-link="repo" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="tb">
@@ -239,16 +237,15 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 56px;font-size:13px}
 /* ===== ここだけ書き換えればOK ===== */
 const CONFIG = {
   editorUrl: "https://va-works.vercel.app/",
-  winInstaller: "https://github.com/Miyaexe/VA-works/releases",
-  macInstaller: "https://github.com/Miyaexe/VA-works/releases",
+  winInstaller: "https://github.com/Miyaexe/VA-works/releases/download/desktop-v1.0.4/VA-works-Setup-1.0.4.exe",
   repoUrl: "https://github.com/Miyaexe/VA-works"
 };
 /* ================================== */
-const map = { editor: CONFIG.editorUrl, win: CONFIG.winInstaller, mac: CONFIG.macInstaller, repo: CONFIG.repoUrl };
+const map = { editor: CONFIG.editorUrl, win: CONFIG.winInstaller, repo: CONFIG.repoUrl };
 document.querySelectorAll("[data-link]").forEach(a => { a.href = map[a.dataset.link] || "#"; });
-const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent || "");
-document.getElementById(isMac ? "pMac" : "pWin").classList.add("mine");
-document.getElementById("osNote").textContent = "> " + (isMac ? "macOS" : "Windows") + " を検出しました";
+const isWin = /Windows/.test(navigator.userAgent || "");
+if (isWin) document.getElementById("pWin").classList.add("mine");
+document.getElementById("osNote").textContent = isWin ? "> Windows を検出しました" : "> インストーラーはWindows版のみです。Web版は全OSで使えます";
 document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 </body>
