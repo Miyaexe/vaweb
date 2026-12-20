@@ -88,27 +88,12 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.4}
 .part.soon .go{border-style:dashed}
 .os-note{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--ink2);min-height:1em}
 
-details{border-bottom:1px solid var(--rule);padding:16px 0;max-width:720px}
-details:first-of-type{border-top:1px solid var(--rule)}
-summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:12px}
-summary::before{content:"Q";font-family:var(--mono);color:var(--tape)}
-details p{margin:8px 0 0 24px;color:var(--ink2);font-size:14px}
 
-footer{border-top:1.5px solid var(--ink);padding:36px 0 56px;font-size:13px}
-.tb{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border:1.5px solid var(--ink);background:var(--white);max-width:760px;margin-left:auto}
-.tb div{padding:10px 14px;border-right:1px solid var(--ink)}
-.tb div:last-child{border-right:none}
-.tb small{display:block;font-family:var(--mono);font-size:10px;color:var(--ink2)}
-.tb b{font-size:14px}
-.fl{display:flex;gap:22px;margin-bottom:22px;font-family:var(--mono);font-size:12px;flex-wrap:wrap}
-.fl a{text-decoration:none;border-bottom:1px solid var(--rule)}
-.fl a:hover{color:var(--tape)}
 
 @media (max-width:860px){
   .hero,.two{grid-template-columns:1fr}
   .hero{padding-top:40px}
   nav a:not(.open){display:none}
-  .tb{grid-template-columns:1fr 1fr;max-width:none}
 }
 </style>
 </head>
@@ -121,7 +106,6 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 56px;font-size:13px}
       <a href="#how">仕組み</a>
       <a href="#rev">履歴</a>
       <a href="#get">入手</a>
-      <a href="#faq">質問</a>
       <a class="open" href="#" data-link="editor" target="_blank" rel="noopener">開く →</a>
     </nav>
   </div>
@@ -211,31 +195,8 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 56px;font-size:13px}
   </div>
 </section>
 
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-h"><span class="no">04</span><h2>よくある質問</h2></div>
-    <details><summary>データはどこに保存されますか?</summary><p>プロジェクトはユーザー名とパスワードごとに保存されます。ユーザー名は重複できません。</p></details>
-    <details><summary>登録した機材は他の人にも見えますか?</summary><p>機材情報は共有されていて、だれでも呼び出して使えます。プロジェクトの中身は共有されません。</p></details>
-    <details><summary>前の版に戻したいときは?</summary><p>保存した版の一覧から、戻したい版の「この版を読み込む」を選んでください。</p></details>
-  </div>
-</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="fl">
-      <a href="#" data-link="editor" target="_blank" rel="noopener">Webで開く</a>
-      <a href="#" data-link="win">Windows</a>
-      <a href="#" data-link="repo" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <div class="tb">
-      <div><small>図名</small><b>VA-works</b></div>
-      <div><small>種別</small><b>配線図作成</b></div>
-      <div><small>用紙</small><b>A3</b></div>
-      <div><small>年</small><b id="yr"></b></div>
-    </div>
-  </div>
-</footer>
 
 <script>
 /* ===== ここだけ書き換えればOK ===== */
@@ -250,7 +211,6 @@ document.querySelectorAll("[data-link]").forEach(a => { a.href = map[a.dataset.l
 const isWin = /Windows/.test(navigator.userAgent || "");
 if (isWin) document.getElementById("pWin").classList.add("mine");
 document.getElementById("osNote").textContent = isWin ? "> Windows を検出しました" : "> macOS版は準備中です。Web版は全OSで使えます";
-document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
