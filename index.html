@@ -7,12 +7,12 @@
 <meta name="description" content="機材リストから配線図を描いて、A3で出力。保存するたびに版が残る、イベント現場向けの配線図作成アプリ。">
 <style>
 :root{
-  --paper:#f4f1ea; --paper2:#ebe7dd; --ink:#1d2433; --ink2:#4a5366; --rule:rgba(29,36,51,.55); --faint:rgba(29,36,51,.13);
+  --paper:#f7f5ef; --paper2:#ece8dd; --ink:#161c2a; --ink2:#394254; --rule:rgba(29,36,51,.55); --faint:rgba(22,28,42,.16);
   --tape:#e0501a; --blue:#1c5fa8; --white:#fffdf8;
   --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --paper:#0f1724; --paper2:#162033; --ink:#e7ecf5; --ink2:#9eabc2; --rule:rgba(231,236,245,.5); --faint:rgba(231,236,245,.12); --tape:#ff7a45; --blue:#6fb0ff; --white:#131d2e; }
+  :root{ --paper:#0f1724; --paper2:#162033; --ink:#e7ecf5; --ink2:#b8c3d8; --rule:rgba(231,236,245,.5); --faint:rgba(231,236,245,.12); --tape:#ff7a45; --blue:#6fb0ff; --white:#131d2e; }
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -20,8 +20,6 @@ body{
   background:var(--paper);color:var(--ink);
   font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
   line-height:1.8;-webkit-font-smoothing:antialiased;
-  background-image:linear-gradient(var(--faint) 1px,transparent 1px),linear-gradient(90deg,var(--faint) 1px,transparent 1px);
-  background-size:32px 32px;background-attachment:fixed;
 }
 a{color:inherit}
 picture{display:block}
@@ -46,13 +44,13 @@ nav a.open:hover{background:var(--tape);color:#fff}
 .hero{display:grid;grid-template-columns:4fr 8fr;gap:44px;align-items:center;padding:64px 0 56px}
 .kicker{font-family:var(--mono);font-size:12px;color:var(--tape);margin-bottom:14px}
 h1{font-size:clamp(30px,4.2vw,46px);line-height:1.35;font-weight:900;letter-spacing:-.01em}
-.hero p.lead{margin:20px 0 30px;color:var(--ink2);font-size:16px;max-width:26em}
+.hero p.lead{margin:20px 0 30px;color:var(--ink2);font-size:17px;max-width:26em}
 .cta{display:flex;gap:18px;flex-wrap:wrap}
-.hero .where{margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.hero .where{margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--ink2)}
 
 .sheet{background:var(--white);border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:8px}
 .sheet .inner{border:1px solid var(--ink);line-height:0}
-.fig{font-family:var(--mono);font-size:11px;color:var(--ink2);padding:8px 4px 0;line-height:1.5}
+.fig{font-family:var(--mono);font-size:12px;color:var(--ink2);padding:8px 4px 0;line-height:1.5}
 
 section{padding:60px 0;border-top:1.5px solid var(--ink)}
 .sec-h{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
@@ -63,38 +61,38 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.4}
 .notes{list-style:none;counter-reset:n;display:grid;gap:22px}
 .notes li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px}
 .notes li::before{content:counter(n);font-family:var(--mono);font-weight:700;font-size:13px;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;margin-top:3px}
-.notes b{display:block;font-size:16px;margin-bottom:2px}
-.notes span{font-size:14px;color:var(--ink2)}
+.notes b{display:block;font-size:17px;margin-bottom:2px}
+.notes span{font-size:15px;color:var(--ink2)}
 
 .frame{background:var(--white);border:1.5px solid var(--ink)}
-.frame .cap{font-family:var(--mono);font-size:11px;padding:8px 12px;border-bottom:1.5px solid var(--ink);background:var(--paper2);color:var(--ink2)}
+.frame .cap{font-family:var(--mono);font-size:12px;padding:8px 12px;border-bottom:1.5px solid var(--ink);background:var(--paper2);color:var(--ink2)}
 .frame .body{padding:10px;line-height:0}
 .frame.lib{max-width:330px}
-.rev-note{font-size:15px;color:var(--ink2);max-width:30em}
+.rev-note{font-size:16px;color:var(--ink2);max-width:30em}
 .rev-note + .rev-note{margin-top:12px}
 
 .parts{border:1.5px solid var(--ink);background:var(--white)}
 .part{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--faint);text-decoration:none}
 .part:last-child{border-bottom:none}
 .part:hover{background:var(--paper2)}
-.part .id{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.part .id{font-family:var(--mono);font-size:13px;color:var(--ink2)}
 .part b{font-size:17px}
-.part small{display:block;font-size:12px;color:var(--ink2);font-weight:400}
-.part .go{font-family:var(--mono);font-size:12px;border:1.5px solid var(--ink);padding:5px 14px}
+.part small{display:block;font-size:13px;color:var(--ink2);font-weight:400}
+.part .go{font-family:var(--mono);font-size:13px;border:1.5px solid var(--ink);padding:5px 14px}
 .part.rec .go{background:var(--tape);color:#fff}
 .part.mine{outline:2px solid var(--tape);outline-offset:-2px}
-.part.soon{opacity:.55;cursor:default}
+.part.soon{opacity:.7;cursor:default}
 .part.soon:hover{background:transparent}
 .part.soon .go{border-style:dashed}
-.os-note{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--ink2);min-height:1em}
+.os-note{margin-top:12px;font-family:var(--mono);font-size:13px;color:var(--ink2);min-height:1em}
 
 
 
 details{border-bottom:1px solid var(--rule);padding:16px 0;max-width:720px}
 details:first-of-type{border-top:1px solid var(--rule)}
-summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:12px}
+summary{cursor:pointer;font-size:16px;font-weight:700;list-style:none;display:flex;gap:12px}
 summary::before{content:"Q";font-family:var(--mono);color:var(--tape)}
-details p{margin:8px 0 0 24px;color:var(--ink2);font-size:14px}
+details p{margin:8px 0 0 24px;color:var(--ink2);font-size:15px}
 
 @media (max-width:860px){
   .hero,.two{grid-template-columns:1fr}
