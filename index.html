@@ -83,6 +83,9 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.4}
 .part .go{font-family:var(--mono);font-size:12px;border:1.5px solid var(--ink);padding:5px 14px}
 .part.rec .go{background:var(--tape);color:#fff}
 .part.mine{outline:2px solid var(--tape);outline-offset:-2px}
+.part.soon{opacity:.55;cursor:default}
+.part.soon:hover{background:transparent}
+.part.soon .go{border-style:dashed}
 .os-note{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--ink2);min-height:1em}
 
 details{border-bottom:1px solid var(--rule);padding:16px 0;max-width:720px}
@@ -135,7 +138,7 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 56px;font-size:13px}
         <a class="btn solid" href="#" data-link="editor" target="_blank" rel="noopener">Webで開く</a>
         <a class="btn" href="#get">インストーラー</a>
       </div>
-      <p class="where">Web / Windows</p>
+      <p class="where">Web / Windows / macOS(準備中)</p>
     </div>
 
     <div>
@@ -202,6 +205,7 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 56px;font-size:13px}
     <div class="parts">
       <a class="part rec" href="#" data-link="editor" target="_blank" rel="noopener"><span class="id">WEB</span><span><b>ブラウザで使う</b><small>インストール不要</small></span><span class="go">開く →</span></a>
       <a class="part" id="pWin" href="#" data-link="win"><span class="id">WIN</span><span><b>Windows</b><small>インストーラー(.exe)・v1.0.4</small></span><span class="go">ダウンロード</span></a>
+      <div class="part soon" aria-disabled="true"><span class="id">MAC</span><span><b>macOS</b><small>インストーラー</small></span><span class="go">準備中</span></div>
     </div>
     <p class="os-note" id="osNote"></p>
   </div>
@@ -245,7 +249,7 @@ const map = { editor: CONFIG.editorUrl, win: CONFIG.winInstaller, repo: CONFIG.r
 document.querySelectorAll("[data-link]").forEach(a => { a.href = map[a.dataset.link] || "#"; });
 const isWin = /Windows/.test(navigator.userAgent || "");
 if (isWin) document.getElementById("pWin").classList.add("mine");
-document.getElementById("osNote").textContent = isWin ? "> Windows を検出しました" : "> インストーラーはWindows版のみです。Web版は全OSで使えます";
+document.getElementById("osNote").textContent = isWin ? "> Windows を検出しました" : "> macOS版は準備中です。Web版は全OSで使えます";
 document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 </body>
